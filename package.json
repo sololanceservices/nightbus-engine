@@ -7,6 +7,7 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "seed": "node seeds/seedUsers.js",
+    "seed:yatra": "node seeds/seedYatraData.js",
     "test": "jest --runInBand",
     "audit-prod": "node scripts/productionReadinessAudit.js && node scripts/scaleVerificationSuite.js",
     "qa:next": "node scripts/qaResolver.js --next",

@@ -119,6 +119,26 @@ npm start
 npm test
 ```
 
+### Seed staging Yatra test data
+
+Set `STAGING_MONGODB_URI` on the staging server to a dedicated staging database
+whose database name contains `staging`, `stage`, `qa`, or `test`, then run:
+
+```bash
+npm run seed:yatra
+```
+
+The seed is safe to rerun and does not clear collections. It creates seven
+active Yatras with departure dates from today through six days from today in
+India Standard Time, plus a two-passenger sample booking for each Yatra. Sample
+bookings are unpaid and do not charge a wallet or payment provider. A demo
+wallet with ₹10,000 in test funds is created only if the demo customer has no
+wallet, so you can test a wallet booking without resetting an existing
+balance. The demo customer (`yatra-demo-customer@example.test`) and organizer
+(`yatra-demo-owner@example.test`) both use password `yatra-demo-pass`. The
+script refuses to use `MONGODB_URI` or a database whose name does not identify
+it as staging, QA, or test data.
+
 ## Health and Diagnostics
 
 The project exposes a health check endpoint:

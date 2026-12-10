@@ -3,7 +3,7 @@ name: Deploy to Hostinger Server
 on:
   push:
     branches:
-      - main
+      - production
 
 jobs:
   deploy:
@@ -22,8 +22,8 @@ jobs:
             # Go to the project folder (based on your logs)
             cd ~/nightbus-engine
             
-            # Pull the latest code from the main branch
-            git pull origin main
+            # Pull the latest code from the production branch
+            git pull origin production
             
             # Install any new dependencies
             npm install
